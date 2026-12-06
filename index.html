@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS AGARBATTIR — Agarbatti, Dhoop &amp; Mombatti Store</title>
+  <style>
+    :root {
+      --bg-dark: #220e05;
+      --bg-dark-2: #381709;
+      --bg-cream: #fbf6ee;
+      --card-light: #fffdf9;
+      --card-tint: #f8eedc;
+      --ink-dark: #251309;
+      --ink-muted: #6e5344;
+      --ink-light: #fff8ed;
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --amber: #b45309;
+      --amber-dark: #78350f;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --red: #dc2626;
+      --border-warm: #e6d4b8;
+      --border-dark: rgba(251, 191, 36, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--ink-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .topbar {
+      background: linear-gradient(180deg, #2b1207 0%, #1c0b04 100%);
+      color: var(--ink-light);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--border-dark);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .topbar-inner { max-width: 960px; margin: 0 auto; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #220e05;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid rgba(254, 243, 199, 0.45);
+    }
+
+    .brand-icon.owner-editable { cursor: pointer; box-shadow: 0 0 0 2px #fbbf24; }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text-wrap { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .brand-title { font-size: 0.96rem; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff8ed; }
+    .brand-sub { font-size: 0.72rem; color: #e7c89b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .admin-pill {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cart-pill {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #1f0d05;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .search-row { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
+
+    .search-box {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .search-box::placeholder { color: #c9ab88; }
+
+    .mode-pill {
+      background: #46200d;
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Featured Store Video Showcase (Right Below Search Bar) */
+    .video-showcase-wrap {
+      display: none;
+      background: #1a0a03;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 14px 14px 18px;
+    }
+
+    .video-showcase-wrap.has-video {
+      display: block;
+    }
+
+    .video-showcase-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .video-showcase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .video-showcase-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .video-frame-box {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-frame-box video {
+      width: 100%;
+      max-height: 400px;
+      display: block;
+      background: #000;
+    }
+
+    .video-embed-ratio {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .video-embed-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .hero { background: radial-gradient(circle at top, #4b1f0b 0%, #240f06 75%); color: var(--ink-light); padding: 28px 16px 34px; text-align: center; }
+    .hero-inner { max-width: 720px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fcd34d;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 { font-size: 1.9rem; line-height: 1.18; font-weight: 900; margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold-bright); }
+    .hero p { font-size: 0.94rem; color: #ebd6bc; max-width: 560px; margin: 0 auto 20px; }
+    .hero-cta { display: flex; flex-direction: column; gap: 10px; max-width: 340px; margin: 0 auto 24px; }
+
+    .btn-gold-main {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #210d04;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+
+    .btn-dark-sec {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff3dc;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .features-grid { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; text-align: left; }
+
+    .feat-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .feat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .feat-card h3 { font-size: 0.95rem; color: #fff; margin-bottom: 4px; }
+    .feat-card p { font-size: 0.8rem; color: #dcc3a5; margin: 0; }
+
+    /* Owner Panel strictly hidden unless unlocked in current session */
+    .owner-panel {
+      display: none !important;
+      max-width: 960px;
+      margin: 20px 14px 0;
+      background: #fffbeb;
+      border: 2px solid #d97706;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(120, 53, 15, 0.14);
+    }
+
+    @media (min-width: 992px) { .owner-panel { margin: 20px auto 0; } }
+    .owner-panel.active { display: block !important; }
+
+    .owner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f3d28e;
+    }
+
+    .owner-status-banner {
+      display: none;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .owner-status-banner.show { display: block; }
+    .owner-subcard { background: #fff; border: 1px solid #ecd5a7; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .owner-subcard h4 { font-size: 0.95rem; font-weight: 800; color: var(--amber-dark); margin-bottom: 10px; }
+    .logo-editor-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+
+    .owner-logo-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #220e05;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      overflow: hidden;
+      border: 2px solid #d97706;
+      flex-shrink: 0;
+    }
+
+    .owner-logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .owner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .owner-panel label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: var(--ink-dark); }
+
+    .owner-panel input, .owner-panel select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d6b888;
+      background: #fff;
+      color: var(--ink-dark);
+    }
+
+    .owner-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .btn-danger-soft {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .catalog-wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 20px; }
+    .catalog-head h2 { font-size: 1.55rem; font-weight: 900; color: var(--ink-dark); }
+    .catalog-head p { font-size: 0.88rem; color: var(--ink-muted); margin-top: 4px; }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+
+    .cat-tab {
+      border: 1px solid var(--border-warm);
+      background: #fff;
+      color: var(--ink-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-tab.active { background: var(--amber-dark); color: #fff; border-color: var(--amber-dark); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+
+    .prod-card {
+      background: var(--card-light);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(37, 19, 9, 0.05);
+    }
+
+    .prod-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 0; gap: 8px; }
+    .cat-badge { background: #f3e4cb; color: #5c2d0c; font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .stock-badge { background: #dcfce7; color: #15803d; font-size: 0.74rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .prod-img-wrap { padding: 12px 14px 6px; display: flex; justify-content: center; }
+
+    .prod-img {
+      width: 116px;
+      height: 116px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: var(--card-tint);
+      border: 1px solid #ead7b7;
+      cursor: pointer;
+    }
+
+    .prod-body { padding: 10px 14px 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .prod-title { font-size: 1.05rem; font-weight: 800; color: var(--ink-dark); }
+    .prod-bn { font-size: 0.85rem; font-weight: 700; color: var(--amber); }
+    .prod-pack { font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; }
+    .prod-desc { font-size: 0.82rem; color: var(--ink-muted); flex: 1; margin-top: 2px; }
+
+    .price-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      margin-top: 4px;
+      border-top: 1px dashed var(--border-warm);
+      gap: 8px;
+    }
+
+    .price-label { font-size: 0.74rem; color: var(--ink-muted); font-weight: 700; }
+    .price-main { font-size: 1.25rem; font-weight: 900; color: var(--ink-dark); }
+
+    .wholesale-tag {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    .btn-cart {
+      background: #fef9ec;
+      color: var(--amber-dark);
+      border: 1.5px solid #d97706;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-buy {
+      background: #2b1207;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .owner-card-tools {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #ead7b7;
+    }
+
+    body.owner-unlocked .owner-card-tools { display: grid; }
+
+    .btn-edit-item {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-photo {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .partner-wrap { max-width: 960px; margin: 10px auto 28px; padding: 0 16px; }
+    .partner-box { background: #fef6e7; border: 1.5px solid #e7c58b; border-radius: 18px; padding: 20px 16px; text-align: center; }
+
+    .partner-tag {
+      display: inline-block;
+      background: #fde68a;
+      color: #78350f;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .partner-box h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 8px; }
+    .partner-box p { font-size: 0.86rem; color: var(--ink-muted); max-width: 540px; margin: 0 auto 14px; }
+
+    .btn-wa-green {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer { background: #210d04; color: #ebd6bc; padding: 28px 16px 36px; }
+    .footer-inner { max-width: 960px; margin: 0 auto; }
+    .footer-brand { font-size: 1.15rem; font-weight: 900; color: #fbbf24; margin-bottom: 6px; }
+    .footer-desc { font-size: 0.84rem; color: #d7be9e; margin-bottom: 8px; }
+    .footer-lic { font-size: 0.78rem; color: #fbbf24; font-weight: 700; margin-bottom: 18px; }
+
+    .footer-sec-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #b79672;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .footer-line { font-size: 0.88rem; color: #fff5e6; margin-bottom: 6px; }
+    .hours-row { display: flex; justify-content: space-between; max-width: 360px; font-size: 0.86rem; margin-bottom: 6px; }
+
+    .owner-login-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: #fbbf24;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .footer-copy {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      color: #b69775;
+      text-align: center;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .overlay.active { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      color: var(--ink-dark);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-box h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+
+    .modal-box input, .modal-box select, .modal-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d6c3a5;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      background: #fff;
+      color: var(--ink-dark);
+    }
+
+    .modal-field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-dark); margin-top: 4px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .btn-sec { background: #f3ece1; color: var(--ink-dark); border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    .btn-pri { background: var(--amber); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px dashed #e5d5bc; font-size: 0.88rem; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid #d6b888; background: #fffbeb; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <div class="brand-left">
+          <div class="brand-icon" id="headerLogoBadge" onclick="handleHeaderLogoClick()">MS</div>
+          <div class="brand-text-wrap">
+            <div class="brand-title" id="headerStoreTitle">MS AGARBATTIR</div>
+            <div class="brand-sub" id="headerStoreSubtitle">ধূপকাঠি ও মোমবাতি স্টোর • Retail &amp; Wholesale</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="admin-pill" onclick="openOwnerModal()">Admin</button>
+          <button class="cart-pill" onclick="openCartModal()">
+            <span>Cart</span>
+            <span id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-box" placeholder="ধূপকাঠি বা মোমবাতি খুঁজুন..." oninput="renderProducts()" />
+        <button class="mode-pill" id="modeToggleBtn" onclick="togglePriceMode()">Retail</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured Store Video Section (Right Below Search Bar — Public View Only, Owner Controls Inside Owner Panel) -->
+  <section class="video-showcase-wrap" id="storeVideoSection">
+    <div class="video-showcase-inner">
+      <div class="video-showcase-head">
+        <div class="video-showcase-title" id="storeVideoTitleDisplay">আমাদের স্টোরের ভিডিও</div>
+      </div>
+      <div class="video-frame-box" id="storeVideoContainer"></div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge" id="heroBadgeText">পবিত্র সুগন্ধ ও উজ্জ্বল আলো • MS AGARBATTIR</div>
+      <h1>Pure Fragrance Agarbatti &amp; <span>Long-Lasting Mombatti</span></h1>
+      <p>প্রতিদিনের পূজা, উৎসব এবং ব্যবসার জন্য সেরা মানের চন্দন, মোগরা, গোলাপ ধূপকাঠি ও সাদা-রঙিন মোমবাতি খুচরা এবং পাইকারি রেটে সরাসরি অর্ডার করুন।</p>
+      <div class="hero-cta">
+        <a href="#catalogSection" class="btn-gold-main">Shop Now / অর্ডার করুন ↓</a>
+        <button class="btn-dark-sec" onclick="openWholesaleInquiry()">Wholesale Rates (পাইকারি)</button>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">✦</div>
+          <h3>100% Pure Fragrance</h3>
+          <p>দীর্ঘস্থায়ী মিষ্টি সুগন্ধ ও কম ধোঁয়াযুক্ত প্রিমিয়াম স্টিক।</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔥</div>
+          <h3>Smokeless Mombatti</h3>
+          <p>উন্নত মানের প্যারাফিন ওয়াক্স, যা পরিষ্কার জ্বলে।</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📦</div>
+          <h3>Wholesale &amp; Retail</h3>
+          <p>দোকানদার ও ডিলারদের জন্য বিশেষ কার্টন ডিসকাউন্ট।</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💬</div>
+          <h3>WhatsApp Checkout</h3>
+          <p>এক ক্লিকেই সরাসরি হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strictly hidden unless owner unlocks with password in current session -->
+  <section class="owner-panel" id="ownerPanel" aria-hidden="true">
+    <div class="owner-head">
+      <div>
+        <h3>Owner Control Panel</h3>
+        <p style="font-size:0.8rem;color:var(--ink-muted)">Edit store title, logo photo, phone/WhatsApp number, Gmail, featured video under search bar, or add/edit/delete products. Click "Download Updated index.html" to publish to GitHub.</p>
+      </div>
+      <button class="btn-sec" onclick="lockOwner()">Lock Owner</button>
+    </div>
+
+    <div class="owner-status-banner" id="ownerStatusBanner"></div>
+
+    <!-- 1. Store Title, Logo, Phone & Gmail -->
+    <div class="owner-subcard">
+      <h4>1. Store Title, Logo Photo, Phone &amp; Gmail</h4>
+      <div class="logo-editor-row">
+        <div class="owner-logo-preview" id="ownerLogoPreview">MS</div>
+        <div style="flex:1;min-width:200px;">
+          <label for="brandLogoFile">Upload Logo Photo (Replaces top-left "MS" box)</label>
+          <input type="file" id="brandLogoFile" accept="image/*" />
+        </div>
+      </div>
+      <div class="owner-grid">
+        <div>
+          <label for="brandTitleInput">Store Main Title</label>
+          <input type="text" id="brandTitleInput" placeholder="MS AGARBATTIR" />
+        </div>
+        <div>
+          <label for="brandSubInput">Store Subtitle</label>
+          <input type="text" id="brandSubInput" placeholder="ধূপকাঠি ও মোমবাতি স্টোর • Retail & Wholesale" />
+        </div>
+        <div>
+          <label for="brandLogoUrl">Or Logo Photo URL (Optional)</label>
+          <input type="text" id="brandLogoUrl" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="brandPhoneInput">Phone / WhatsApp Number (10 Digits)</label>
+          <input type="tel" id="brandPhoneInput" placeholder="8918247110" />
+        </div>
+        <div>
+          <label for="brandEmailInput">Store Gmail / Email</label>
+          <input type="email" id="brandEmailInput" placeholder="yesinseikh111@gmail.com" />
+        </div>
+      </div>
+      <div class="owner-btns">
+        <button type="button" class="btn-pri" onclick="saveStoreBranding()">Save Store Details</button>
+        <button type="button" class="btn-sec" onclick="resetStoreLogo()">Reset Logo to "MS"</button>
+        <button type="button" class="btn-wa-green" onclick="downloadUpdatedHtml()">Download Updated index.html</button>
+      </div>
+    </div>
+
+    <!-- 2. Featured Video Under Search Bar (Owner Only Add/Delete) -->
+    <div class="owner-subcard">
+      <h4>2. Video Under Search Bar (Customers Can Watch, Only Owner Can Add/Delete)</h4>
+      <div class="owner-grid">
+        <div>
+          <label for="videoTitleInput">Video Caption / Title</label>
+          <input type="text" id="videoTitleInput" placeholder="আমাদের ধূপকাঠি ও মোমবাতি কালেকশন" />
+        </div>
+        <div>
+          <label for="videoFileInput">Upload Video File from Phone (MP4/WebM)</label>
+          <input type="file" id="videoFileInput" accept="video/*" />
+        </div>
+        <div>
+          <label for="videoUrlInput">Or YouTube / Direct Video Link</label>
+          <input type="text" id="videoUrlInput" placeholder="https://youtu.be/... or https://...mp4" />
+        </div>
+      </div>
+      <div class="owner-btns">
+        <button type="button" class="btn-pri" onclick="saveStoreVideo()">Save / Publish Video</button>
+        <button type="button" class="btn-danger-soft" onclick="deleteStoreVideo()">Delete Video</button>
+      </div>
+    </div>
+
+    <!-- 3. Add New Product -->
+    <div class="owner-subcard">
+      <h4>3. Add New Product</h4>
+      <form id="addItemForm" onsubmit="addNewProduct(event)">
+        <div class="owner-grid">
+          <div>
+            <label for="newNameEn">Product Title (English)</label>
+            <input type="text" id="newNameEn" required placeholder="e.g. Sandalwood Sticks" />
+          </div>
+          <div>
+            <label for="newNameBn">Product Title (বাংলা)</label>
+            <input type="text" id="newNameBn" required placeholder="যেমন: চন্দন ধূপকাঠি" />
+          </div>
+          <div>
+            <label for="newCat">Category</label>
+            <select id="newCat">
+              <option value="Agarbatti">Agarbatti (ধূপকাঠি)</option>
+              <option value="Mombatti">Mombatti (মোমবাতি)</option>
+              <option value="Wholesale Combos">Wholesale Combos</option>
+            </select>
+          </div>
+          <div>
+            <label for="newPack">Pack Info</label>
+            <input type="text" id="newPack" required placeholder="120g Box / 12 Pcs" />
+          </div>
+          <div>
+            <label for="newRetail">Retail Price (₹)</label>
+            <input type="number" id="newRetail" min="1" step="0.5" required placeholder="75" />
+          </div>
+          <div>
+            <label for="newWholesale">Wholesale Price (₹)</label>
+            <input type="number" id="newWholesale" min="1" step="0.5" required placeholder="52" />
+          </div>
+          <div>
+            <label for="newPhotoFile">Upload Product Photo</label>
+            <input type="file" id="newPhotoFile" accept="image/*" />
+          </div>
+          <div>
+            <label for="newPhotoUrl">Or Photo Link (Optional)</label>
+            <input type="text" id="newPhotoUrl" placeholder="https://..." />
+          </div>
+        </div>
+        <div>
+          <label for="newDesc">Short Description</label>
+          <input type="text" id="newDesc" placeholder="Rich aroma for daily puja & home" />
+        </div>
+        <div class="owner-btns">
+          <button type="submit" class="btn-pri">+ Add Product</button>
+          <button type="button" class="btn-wa-green" onclick="downloadUpdatedHtml()">Download Updated index.html</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="catalog-wrap" id="catalogSection">
+    <div class="catalog-head">
+      <h2>Our Products</h2>
+      <p>Switch between Retail and Wholesale pricing anytime. Click any product image to view larger.</p>
+    </div>
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="All" onclick="selectCategory('All', this)">All Products</button>
+      <button class="cat-tab" data-cat="Agarbatti" onclick="selectCategory('Agarbatti', this)">Agarbatti (ধূপকাঠি)</button>
+      <button class="cat-tab" data-cat="Mombatti" onclick="selectCategory('Mombatti', this)">Mombatti (মোমবাতি)</button>
+      <button class="cat-tab" data-cat="Wholesale Combos" onclick="selectCategory('Wholesale Combos', this)">Wholesale Combos</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <section class="partner-wrap">
+    <div class="partner-box">
+      <div class="partner-tag">WHOLESALE PARTNERSHIP</div>
+      <h3>Bulk &amp; Shopkeeper Orders</h3>
+      <p>Running a grocery store, puja bhandar, or event business? Get special carton and bulk pricing directly on WhatsApp.</p>
+      <button type="button" class="btn-wa-green" onclick="openWholesaleInquiry()">WhatsApp Bulk Inquiry</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand" id="footerBrandName">MS AGARBATTIR</div>
+      <p class="footer-desc">Quality Agarbatti, Dhoop &amp; Mombatti for daily devotion, celebrations, and retail/wholesale supply.</p>
+      <div class="footer-lic">Trade / Business Storefront • MS AGARBATTIR</div>
+
+      <div class="footer-sec-title">CONTACT &amp; ORDERING</div>
+      <div class="footer-line" id="footerPhoneLine">WhatsApp / Phone: +91 89182 47110</div>
+      <div class="footer-line" id="footerEmailLine">Email: yesinseikh111@gmail.com</div>
+      <div class="footer-line">Location: West Bengal, India</div>
+
+      <div class="footer-sec-title" style="margin-top:14px;">STORE HOURS</div>
+      <div class="hours-row"><span>Mon – Sat</span><span>08:00 AM – 09:00 PM</span></div>
+      <div class="hours-row"><span>Sunday</span><span>09:00 AM – 08:00 PM</span></div>
+
+      <button type="button" class="owner-login-link" onclick="openOwnerModal()">Store Owner Login</button>
+      <div class="footer-copy">© 2026 MS AGARBATTIR. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Owner Login Modal -->
+  <div class="overlay" id="ownerLoginModal">
+    <div class="modal-box">
+      <h3>Store Owner Login</h3>
+      <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">Enter the owner password to unlock product, contact, video, and store management.</p>
+      <label class="modal-field-label" for="ownerPassInput">Owner Password</label>
+      <input type="password" id="ownerPassInput" placeholder="Enter owner password" onkeydown="if(event.key==='Enter') verifyOwnerPass()" />
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" onclick="closeModal('ownerLoginModal')">Cancel</button>
+        <button type="button" class="btn-pri" onclick="verifyOwnerPass()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div class="overlay" id="editProductModal">
+    <div class="modal-box">
+      <h3>Edit Product</h3>
+      <input type="hidden" id="editProdId" />
+      <label class="modal-field-label" for="editNameEn">Product Title (English)</label>
+      <input type="text" id="editNameEn" />
+      <label class="modal-field-label" for="editNameBn">Product Title (বাংলা)</label>
+      <input type="text" id="editNameBn" />
+      <label class="modal-field-label" for="editPack">Pack Info</label>
+      <input type="text" id="editPack" />
+      <label class="modal-field-label" for="editRetail">Retail Price (₹)</label>
+      <input type="number" id="editRetail" min="1" step="0.5" />
+      <label class="modal-field-label" for="editWholesale">Wholesale Price (₹)</label>
+      <input type="number" id="editWholesale" min="1" step="0.5" />
+      <label class="modal-field-label" for="editDesc">Description</label>
+      <input type="text" id="editDesc" />
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" onclick="closeModal('editProductModal')">Cancel</button>
+        <button type="button" class="btn-pri" onclick="saveEditedProduct()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Replace Product Photo Modal -->
+  <div class="overlay" id="photoModal">
+    <div class="modal-box">
+      <h3>Update Product Photo</h3>
+      <input type="hidden" id="photoProdId" />
+      <label class="modal-field-label" for="replacePhotoFile">Upload Photo from Device</label>
+      <input type="file" id="replacePhotoFile" accept="image/*" />
+      <label class="modal-field-label" for="replacePhotoUrl">Or Paste Photo URL</label>
+      <input type="text" id="replacePhotoUrl" placeholder="https://..." />
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" onclick="closeModal('photoModal')">Cancel</button>
+        <button type="button" class="btn-pri" onclick="saveProductPhoto()">Update Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="overlay" id="cartModal">
+    <div class="modal-box">
+      <h3>Your Order Cart</h3>
+      <div id="cartItemsList"></div>
+      <div style="margin-top:12px;font-weight:800;font-size:1rem;" id="cartTotalText">Total: ₹0</div>
+      <label class="modal-field-label" for="customerNameInput">Your Name</label>
+      <input type="text" id="customerNameInput" placeholder="Enter your name" />
+      <label class="modal-field-label" for="customerPhoneInput">Phone / Address</label>
+      <input type="text" id="customerPhoneInput" placeholder="Mobile number & delivery address" />
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" onclick="closeModal('cartModal')">Close</button>
+        <button type="button" class="btn-wa-green" onclick="checkoutOnWhatsApp()">Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Preview -->
+  <div class="overlay" id="imagePreviewModal" onclick="closeModal('imagePreviewModal')">
+    <div class="modal-box" style="text-align:center;" onclick="event.stopPropagation()">
+      <img id="previewModalImg" src="" alt="Product Preview" style="max-width:100%;max-height:65vh;border-radius:12px;object-fit:contain;" />
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" onclick="closeModal('imagePreviewModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_PASS = "yesinseikh@gmail.com12345";
+
+    const DEFAULT_BRANDING = {
+      title: "MS AGARBATTIR",
+      subtitle: "ধূপকাঠি ও মোমবাতি স্টোর • Retail & Wholesale",
+      logoData: "",
+      phone: "8918247110",
+      email: "yesinseikh111@gmail.com",
+      videoTitle: "আমাদের ধূপকাঠি ও মোমবাতি স্টোর ভিডিও",
+      videoSrc: ""
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        nameEn: "Chandan Agarbatti",
+        nameBn: "চন্দন ধূপকাঠি",
+        category: "Agarbatti",
+        pack: "120g Box / 12 Pcs",
+        retailPrice: 75,
+        wholesalePrice: 52,
+        desc: "Rich sandalwood fragrance ideal for daily puja and peaceful home ambiance.",
+        image: svgThumb("চন্দন", "#b45309", "#fef3c7")
+      },
+      {
+        id: "p2",
+        nameEn: "Mogra & Rose Sticks",
+        nameBn: "মোগরা ও গোলাপ ধূপকাঠি",
+        category: "Agarbatti",
+        pack: "100g Box / 10 Pcs",
+        retailPrice: 65,
+        wholesalePrice: 44,
+        desc: "Floral mogra and rose aroma with long-lasting burn time and low smoke.",
+        image: svgThumb("গোলাপ", "#be123c", "#ffe4e6")
+      },
+      {
+        id: "p3",
+        nameEn: "White Smokeless Mombatti",
+        nameBn: "সাদা মোমবাতি প্যাক",
+        category: "Mombatti",
+        pack: "20 Pcs Pack",
+        retailPrice: 80,
+        wholesalePrice: 55,
+        desc: "Clean-burning paraffin wax candles for home, shops, and evening backup.",
+        image: svgThumb("মোমবাতি", "#92400e", "#fef9c3")
+      },
+      {
+        id: "p4",
+        nameEn: "Festive Color Candles",
+        nameBn: "রঙিন উৎসব মোমবাতি",
+        category: "Mombatti",
+        pack: "12 Pcs Festive Box",
+        retailPrice: 95,
+        wholesalePrice: 66,
+        desc: "Vibrant colored candles crafted for festivals, celebrations, and gifting.",
+        image: svgThumb("উৎসব", "#6d28d9", "#ede9fe")
+      },
+      {
+        id: "p5",
+        nameEn: "Shopkeeper Agarbatti Carton",
+        nameBn: "দোকানদার ধূপকাঠি কার্টন",
+        category: "Wholesale Combos",
+        pack: "48 Boxes Assorted",
+        retailPrice: 2400,
+        wholesalePrice: 1950,
+        desc: "Assorted best-selling agarbatti boxes packed for retail shop owners.",
+        image: svgThumb("কার্টন", "#15803d", "#dcfce7")
+      },
+      {
+        id: "p6",
+        nameEn: "Bulk Mombatti Bundle",
+        nameBn: "পাইকারি মোমবাতি বান্ডেল",
+        category: "Wholesale Combos",
+        pack: "30 Packs Bundle",
+        retailPrice: 2100,
+        wholesalePrice: 1680,
+        desc: "High-margin wholesale bundle of everyday candles for dealers and stores.",
+        image: svgThumb("বাল্ক", "#1d4ed8", "#dbeafe")
+      }
+    ];
+
+    function svgThumb(label, fg, bg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <rect width="240" height="240" rx="32" fill="${bg}"/>
+        <circle cx="120" cy="96" r="46" fill="${fg}" opacity="0.16"/>
+        <text x="120" y="106" text-anchor="middle" font-size="24" font-weight="800" fill="${fg}" font-family="sans-serif">${label}</text>
+        <text x="120" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="${fg}" font-family="sans-serif">MS AGARBATTIR</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const EMBEDDED_DATA = {
+      branding: DEFAULT_BRANDING,
+      products: DEFAULT_PRODUCTS
+    };
+
+    let state = {
+      branding: {
+        title: (EMBEDDED_DATA.branding && EMBEDDED_DATA.branding.title) || DEFAULT_BRANDING.title,
+        subtitle: (EMBEDDED_DATA.branding && EMBEDDED_DATA.branding.subtitle) || DEFAULT_BRANDING.subtitle,
+        logoData: (EMBEDDED_DATA.branding && EMBEDDED_DATA.branding.logoData) || "",
+        phone: (EMBEDDED_DATA.branding && EMBEDDED_DATA.branding.phone) || DEFAULT_BRANDING.phone,
+        email: (EMBEDDED_DATA.branding && EMBEDDED_DATA.branding.email) || DEFAULT_BRANDING.email,
+        videoTitle: (EMBEDDED_DATA.branding && EMBEDDED_DATA.branding.videoTitle) || DEFAULT_BRANDING.videoTitle,
+        videoSrc: (EMBEDDED_DATA.branding && EMBEDDED_DATA.branding.videoSrc) || ""
+      },
+      products: Array.isArray(EMBEDDED_DATA.products) && EMBEDDED_DATA.products.length
+        ? EMBEDDED_DATA.products
+        : DEFAULT_PRODUCTS,
+      category: "All",
+      priceMode: "retail",
+      cart: [],
+      isOwner: false
+    };
+
+    try {
+      sessionStorage.removeItem("ms_agarbattir_owner");
+      localStorage.removeItem("ms_agarbattir_owner");
+    } catch (e) {}
+
+    function getCleanWhatsAppNumber() {
+      const digits = String(state.branding.phone || DEFAULT_BRANDING.phone).replace(/\D/g, "");
+      if (digits.length === 10) return "91" + digits;
+      if (digits.length > 10) return digits;
+      return "918918247110";
+    }
+
+    function formatDisplayPhone(raw) {
+      const digits = String(raw || DEFAULT_BRANDING.phone).replace(/\D/g, "");
+      if (digits.length === 10) {
+        return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+      }
+      if (digits.length === 12 && digits.startsWith("91")) {
+        return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+      }
+      return raw || "+91 89182 47110";
+    }
+
+    function enforceOwnerLockState() {
+      const panel = document.getElementById("ownerPanel");
+      const badge = document.getElementById("headerLogoBadge");
+      if (state.isOwner === true) {
+        document.body.classList.add("owner-unlocked");
+        if (panel) {
+          panel.classList.add("active");
+          panel.setAttribute("aria-hidden", "false");
+        }
+        if (badge) badge.classList.add("owner-editable");
+      } else {
+        state.isOwner = false;
+        document.body.classList.remove("owner-unlocked");
+        if (panel) {
+          panel.classList.remove("active");
+          panel.setAttribute("aria-hidden", "true");
+        }
+        if (badge) badge.classList.remove("owner-editable");
+      }
+    }
+
+    function openOwnerModal() {
+      if (state.isOwner) {
+        document.getElementById("ownerPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("ownerPassInput").value = "";
+      document.getElementById("ownerLoginModal").classList.add("active");
+      setTimeout(() => document.getElementById("ownerPassInput").focus(), 50);
+    }
+
+    function verifyOwnerPass() {
+      const pass = document.getElementById("ownerPassInput").value;
+      if (pass === OWNER_PASS) {
+        state.isOwner = true;
+        closeModal("ownerLoginModal");
+        enforceOwnerLockState();
+        syncBrandingInputs();
+        renderBranding();
+        renderStoreVideo();
+        renderProducts();
+        showOwnerStatus("Owner mode unlocked. Changes stay on this device until you click 'Download Updated index.html' and upload to GitHub.");
+        document.getElementById("ownerPanel").scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert("Incorrect owner password.");
+      }
+    }
+
+    function lockOwner() {
+      state.isOwner = false;
+      enforceOwnerLockState();
+      renderProducts();
+    }
+
+    function handleHeaderLogoClick() {
+      if (state.isOwner) {
+        document.getElementById("brandLogoFile").click();
+      }
+    }
+
+    function showOwnerStatus(msg) {
+      const el = document.getElementById("ownerStatusBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function renderBranding() {
+      const title = state.branding.title || DEFAULT_BRANDING.title;
+      const subtitle = state.branding.subtitle || DEFAULT_BRANDING.subtitle;
+      const logoData = state.branding.logoData || "";
+      const phone = state.branding.phone || DEFAULT_BRANDING.phone;
+      const email = state.branding.email || DEFAULT_BRANDING.email;
+
+      document.title = `${title} — Agarbatti, Dhoop & Mombatti Store`;
+      document.getElementById("headerStoreTitle").textContent = title;
+      document.getElementById("headerStoreSubtitle").textContent = subtitle;
+      document.getElementById("heroBadgeText").textContent = `পবিত্র সুগন্ধ ও উজ্জ্বল আলো • ${title}`;
+      document.getElementById("footerBrandName").textContent = title;
+      document.getElementById("footerPhoneLine").textContent = `WhatsApp / Phone: ${formatDisplayPhone(phone)}`;
+      document.getElementById("footerEmailLine").textContent = `Email: ${email}`;
+
+      const headerBadge = document.getElementById("headerLogoBadge");
+      const previewBadge = document.getElementById("ownerLogoPreview");
+
+      if (logoData) {
+        headerBadge.innerHTML = `<img src="${escapeAttr(logoData)}" alt="${escapeAttr(title)}" />`;
+        if (previewBadge) previewBadge.innerHTML = `<img src="${escapeAttr(logoData)}" alt="${escapeAttr(title)}" />`;
+      } else {
+        headerBadge.textContent = "MS";
+        if (previewBadge) previewBadge.textContent = "MS";
+      }
+    }
+
+    function syncBrandingInputs() {
+      document.getElementById("brandTitleInput").value = state.branding.title || "";
+      document.getElementById("brandSubInput").value = state.branding.subtitle || "";
+      document.getElementById("brandLogoUrl").value = state.branding.logoData && !state.branding.logoData.startsWith("data:") ? state.branding.logoData : "";
+      document.getElementById("brandPhoneInput").value = state.branding.phone || DEFAULT_BRANDING.phone;
+      document.getElementById("brandEmailInput").value = state.branding.email || DEFAULT_BRANDING.email;
+      document.getElementById("videoTitleInput").value = state.branding.videoTitle || "";
+      document.getElementById("videoUrlInput").value = state.branding.videoSrc && !state.branding.videoSrc.startsWith("data:") ? state.branding.videoSrc : "";
+    }
+
+    function saveStoreBranding() {
+      if (!state.isOwner) return;
+      const titleVal = document.getElementById("brandTitleInput").value.trim();
+      const subVal = document.getElementById("brandSubInput").value.trim();
+      const urlVal = document.getElementById("brandLogoUrl").value.trim();
+      const phoneVal = document.getElementById("brandPhoneInput").value.trim();
+      const emailVal = document.getElementById("brandEmailInput").value.trim();
+      const fileInput = document.getElementById("brandLogoFile");
+
+      if (titleVal) state.branding.title = titleVal;
+      if (subVal) state.branding.subtitle = subVal;
+      if (phoneVal) state.branding.phone = phoneVal;
+      if (emailVal) state.branding.email = emailVal;
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          state.branding.logoData = e.target.result;
+          fileInput.value = "";
+          renderBranding();
+          showOwnerStatus("Store details, phone & Gmail updated. Click 'Download Updated index.html' to publish to GitHub.");
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        if (urlVal) state.branding.logoData = urlVal;
+        renderBranding();
+        showOwnerStatus("Store details, phone & Gmail updated. Click 'Download Updated index.html' to publish to GitHub.");
+      }
+    }
+
+    function resetStoreLogo() {
+      if (!state.isOwner) return;
+      state.branding.logoData = "";
+      document.getElementById("brandLogoFile").value = "";
+      document.getElementById("brandLogoUrl").value = "";
+      renderBranding();
+      showOwnerStatus("Logo reset to default 'MS' badge.");
+    }
+
+    function extractYouTubeEmbedUrl(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return "";
+      let videoId = "";
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/
+      ];
+      for (const regex of patterns) {
+        const match = clean.match(regex);
+        if (match && match[1]) {
+          videoId = match[1];
+          break;
+        }
+      }
+      return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0` : "";
+    }
+
+    function renderStoreVideo() {
+      const wrap = document.getElementById("storeVideoSection");
+      const titleEl = document.getElementById("storeVideoTitleDisplay");
+      const container = document.getElementById("storeVideoContainer");
+      const src = (state.branding.videoSrc || "").trim();
+      const caption = (state.branding.videoTitle || "").trim() || "আমাদের স্টোরের ভিডিও";
+
+      if (!src) {
+        wrap.classList.remove("has-video");
+        container.innerHTML = "";
+        return;
+      }
+
+      titleEl.textContent = caption;
+      wrap.classList.add("has-video");
+
+      const ytEmbed = extractYouTubeEmbedUrl(src);
+      if (ytEmbed) {
+        container.innerHTML = `<div class="video-embed-ratio"><iframe src="${escapeAttr(ytEmbed)}" title="${escapeAttr(caption)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+      } else {
+        container.innerHTML = `<video src="${escapeAttr(src)}" controls playsinline preload="metadata"></video>`;
+      }
+    }
+
+    function saveStoreVideo() {
+      if (!state.isOwner) return;
+      const captionVal = document.getElementById("videoTitleInput").value.trim();
+      const urlVal = document.getElementById("videoUrlInput").value.trim();
+      const fileInput = document.getElementById("videoFileInput");
+
+      if (captionVal) {
+        state.branding.videoTitle = captionVal;
+      }
+
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        if (file.size > 15 * 1024 * 1024) {
+          alert("Please choose a short video under 15 MB so GitHub loads it fast for customers, or paste a YouTube link.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          state.branding.videoSrc = e.target.result;
+          fileInput.value = "";
+          renderStoreVideo();
+          showOwnerStatus("Video added under the search bar! Click 'Download Updated index.html' and upload to GitHub so all visitors can watch it.");
+        };
+        reader.readAsDataURL(file);
+      } else if (urlVal) {
+        state.branding.videoSrc = urlVal;
+        renderStoreVideo();
+        showOwnerStatus("Video link added under the search bar! Click 'Download Updated index.html' to publish.");
+      } else {
+        alert("Please select a video file from your phone or paste a video / YouTube link.");
+      }
+    }
+
+    function deleteStoreVideo() {
+      if (!state.isOwner) return;
+      if (!state.branding.videoSrc) {
+        alert("No video is currently added.");
+        return;
+      }
+      if (!confirm("Remove the video under the search bar?")) return;
+      state.branding.videoSrc = "";
+      document.getElementById("videoFileInput").value = "";
+      document.getElementById("videoUrlInput").value = "";
+      renderStoreVideo();
+      showOwnerStatus("Video deleted. Click 'Download Updated index.html' to update your live site.");
+    }
+
+    function togglePriceMode() {
+      state.priceMode = state.priceMode === "retail" ? "wholesale" : "retail";
+      document.getElementById("modeToggleBtn").textContent = state.priceMode === "retail" ? "Retail" : "Wholesale";
+      renderProducts();
+      updateCartBadge();
+    }
+
+    function selectCategory(cat, btnEl) {
+      state.category = cat;
+      document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+
+      const filtered = state.products.filter(p => {
+        const catMatch = state.category === "All" || p.category === state.category;
+        const text = `${p.nameEn} ${p.nameBn} ${p.pack} ${p.desc} ${p.category}`.toLowerCase();
+        const searchMatch = !query || text.includes(query);
+        return catMatch && searchMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:24px;">No matching products found.</p>`;
+        return;
+      }
+
+      const isWholesale = state.priceMode === "wholesale";
+
+      grid.innerHTML = filtered.map(p => {
+        const activePrice = isWholesale ? p.wholesalePrice : p.retailPrice;
+        const altLabel = isWholesale ? `Retail ₹${p.retailPrice}` : `Wholesale ₹${p.wholesalePrice}`;
+        const priceLabel = isWholesale ? "Wholesale Price" : "Retail Price";
+
+        return `
+          <article class="prod-card">
+            <div class="prod-top">
+              <span class="cat-badge">${escapeHtml(p.category)}</span>
+              <span class="stock-badge">In Stock</span>
+            </div>
+            <div class="prod-img-wrap">
+              <img class="prod-img" src="${escapeAttr(p.image)}" alt="${escapeAttr(p.nameEn)}" onclick="openImagePreview('${escapeAttr(p.image)}')" />
+            </div>
+            <div class="prod-body">
+              <div class="prod-title">${escapeHtml(p.nameEn)}</div>
+              <div class="prod-bn">${escapeHtml(p.nameBn)}</div>
+              <div class="prod-pack">${escapeHtml(p.pack)}</div>
+              <p class="prod-desc">${escapeHtml(p.desc)}</p>
+              <div class="price-box">
+                <div>
+                  <div class="price-label">${priceLabel}</div>
+                  <div class="price-main">₹${activePrice}</div>
+                </div>
+                <span class="wholesale-tag">${escapeHtml(altLabel)}</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-cart" onclick="addToCart('${escapeAttr(p.id)}')">+ Add to Cart</button>
+                <button type="button" class="btn-buy" onclick="directBuyNow('${escapeAttr(p.id)}')">Buy Now</button>
+              </div>
+              <div class="owner-card-tools">
+                <button type="button" class="btn-edit-item" onclick="openEditProduct('${escapeAttr(p.id)}')">Edit</button>
+                <button type="button" class="btn-photo" onclick="openPhotoModal('${escapeAttr(p.id)}')">Photo</button>
+                <button type="button" class="btn-del" onclick="deleteProduct('${escapeAttr(p.id)}')">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addNewProduct(event) {
+      event.preventDefault();
+      if (!state.isOwner) return;
+
+      const nameEn = document.getElementById("newNameEn").value.trim();
+      const nameBn = document.getElementById("newNameBn").value.trim();
+      const category = document.getElementById("newCat").value;
+      const pack = document.getElementById("newPack").value.trim();
+      const retailPrice = parseFloat(document.getElementById("newRetail").value);
+      const wholesalePrice = parseFloat(document.getElementById("newWholesale").value);
+      const desc = document.getElementById("newDesc").value.trim() || "Premium quality agarbatti & mombatti.";
+      const fileInput = document.getElementById("newPhotoFile");
+      const urlVal = document.getElementById("newPhotoUrl").value.trim();
+
+      const createItem = (imgSrc) => {
+        state.products.unshift({
+          id: "p_" + Date.now(),
+          nameEn,
+          nameBn,
+          category,
+          pack,
+          retailPrice,
+          wholesalePrice,
+          desc,
+          image: imgSrc || svgThumb(nameBn.slice(0, 6) || "MS", "#b45309", "#fef3c7")
+        });
+        document.getElementById("addItemForm").reset();
+        renderProducts();
+        showOwnerStatus(`Added "${nameEn}". Click "Download Updated index.html" to publish to GitHub.`);
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => createItem(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        createItem(urlVal);
+      }
+    }
+
+    function openEditProduct(id) {
+      if (!state.isOwner) return;
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      document.getElementById("editProdId").value = prod.id;
+      document.getElementById("editNameEn").value = prod.nameEn;
+      document.getElementById("editNameBn").value = prod.nameBn;
+      document.getElementById("editPack").value = prod.pack;
+      document.getElementById("editRetail").value = prod.retailPrice;
+      document.getElementById("editWholesale").value = prod.wholesalePrice;
+      document.getElementById("editDesc").value = prod.desc;
+      document.getElementById("editProductModal").classList.add("active");
+    }
+
+    function saveEditedProduct() {
+      if (!state.isOwner) return;
+      const id = document.getElementById("editProdId").value;
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+
+      prod.nameEn = document.getElementById("editNameEn").value.trim() || prod.nameEn;
+      prod.nameBn = document.getElementById("editNameBn").value.trim() || prod.nameBn;
+      prod.pack = document.getElementById("editPack").value.trim() || prod.pack;
+      prod.retailPrice = parseFloat(document.getElementById("editRetail").value) || prod.retailPrice;
+      prod.wholesalePrice = parseFloat(document.getElementById("editWholesale").value) || prod.wholesalePrice;
+      prod.desc = document.getElementById("editDesc").value.trim() || prod.desc;
+
+      closeModal("editProductModal");
+      renderProducts();
+      showOwnerStatus(`Updated "${prod.nameEn}". Click "Download Updated index.html" to publish.`);
+    }
+
+    function openPhotoModal(id) {
+      if (!state.isOwner) return;
+      document.getElementById("photoProdId").value = id;
+      document.getElementById("replacePhotoFile").value = "";
+      document.getElementById("replacePhotoUrl").value = "";
+      document.getElementById("photoModal").classList.add("active");
+    }
+
+    function saveProductPhoto() {
+      if (!state.isOwner) return;
+      const id = document.getElementById("photoProdId").value;
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+
+      const fileInput = document.getElementById("replacePhotoFile");
+      const urlVal = document.getElementById("replacePhotoUrl").value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          prod.image = e.target.result;
+          closeModal("photoModal");
+          renderProducts();
+          showOwnerStatus(`Photo updated for "${prod.nameEn}".`);
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlVal) {
+        prod.image = urlVal;
+        closeModal("photoModal");
+        renderProducts();
+        showOwnerStatus(`Photo updated for "${prod.nameEn}".`);
+      } else {
+        alert("Please select a photo file or enter a photo URL.");
+      }
+    }
+
+    function deleteProduct(id) {
+      if (!state.isOwner) return;
+      if (!confirm("Delete this product from the store?")) return;
+      state.products = state.products.filter(p => p.id !== id);
+      renderProducts();
+      showOwnerStatus("Product removed. Click 'Download Updated index.html' to publish.");
+    }
+
+    function addToCart(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, qty: 1 });
+      }
+      updateCartBadge();
+    }
+
+    function directBuyNow(id) {
+      state.cart = [{ id, qty: 1 }];
+      updateCartBadge();
+      openCartModal();
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function openCartModal() {
+      renderCartItems();
+      document.getElementById("cartModal").classList.add("active");
+    }
+
+    function renderCartItems() {
+      const listEl = document.getElementById("cartItemsList");
+      const totalEl = document.getElementById("cartTotalText");
+      const isWholesale = state.priceMode === "wholesale";
+
+      if (!state.cart.length) {
+        listEl.innerHTML = `<p style="color:var(--ink-muted);padding:12px 0;">Your cart is empty.</p>`;
+        totalEl.textContent = "Total: ₹0";
+        return;
+      }
+
+      let total = 0;
+      listEl.innerHTML = state.cart.map(item => {
+        const prod = state.products.find(p => p.id === item.id);
+        if (!prod) return "";
+        const unitPrice = isWholesale ? prod.wholesalePrice : prod.retailPrice;
+        const lineTotal = unitPrice * item.qty;
+        total += lineTotal;
+
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;">${escapeHtml(prod.nameEn)}</div>
+              <div style="font-size:0.78rem;color:var(--ink-muted);">₹${unitPrice} × ${item.qty} = ₹${lineTotal} (${isWholesale ? "Wholesale" : "Retail"})</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeCartQty('${escapeAttr(item.id)}', -1)">-</button>
+              <span style="font-weight:800;min-width:18px;text-align:center;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeCartQty('${escapeAttr(item.id)}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `Total (${isWholesale ? "Wholesale" : "Retail"}): ₹${total}`;
+    }
+
+    function changeCartQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(i => i.id !== id);
+      }
+      updateCartBadge();
+      renderCartItems();
+    }
+
+    function checkoutOnWhatsApp() {
+      if (!state.cart.length) {
+        alert("Please add at least one item to your cart.");
+        return;
+      }
+      const custName = document.getElementById("customerNameInput").value.trim() || "Customer";
+      const custInfo = document.getElementById("customerPhoneInput").value.trim() || "Not provided";
+      const isWholesale = state.priceMode === "wholesale";
+
+      let total = 0;
+      const lines = state.cart.map(item => {
+        const prod = state.products.find(p => p.id === item.id);
+        if (!prod) return "";
+        const price = isWholesale ? prod.wholesalePrice : prod.retailPrice;
+        const sub = price * item.qty;
+        total += sub;
+        return `• ${prod.nameEn} (${prod.nameBn}) - ${item.qty} × ₹${price} = ₹${sub}`;
+      }).filter(Boolean);
+
+      const msg = [
+        `Hello *${state.branding.title || "MS AGARBATTIR"}*, I want to place an order:`,
+        `Mode: *${isWholesale ? "Wholesale" : "Retail"}*`,
+        ...lines,
+        `*Total: ₹${total}*`,
+        `Name: ${custName}`,
+        `Contact/Address: ${custInfo}`
+      ].join("\n");
+
+      const waNum = getCleanWhatsAppNumber();
+      const url = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openWholesaleInquiry() {
+      const waNum = getCleanWhatsAppNumber();
+      const msg = `Hello *${state.branding.title || "MS AGARBATTIR"}*, please share your latest Wholesale & Bulk price list for Agarbatti and Mombatti.`;
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function openImagePreview(src) {
+      document.getElementById("previewModalImg").src = src;
+      document.getElementById("imagePreviewModal").classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function downloadUpdatedHtml() {
+      const payload = JSON.stringify({
+        branding: state.branding,
+        products: state.products
+      });
+
+      let htmlDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const marker = "const EMBEDDED_DATA = {";
+      const startIdx = htmlDoc.indexOf(marker);
+      if (startIdx !== -1) {
+        const endIdx = htmlDoc.indexOf("};", startIdx);
+        if (endIdx !== -1) {
+          htmlDoc = htmlDoc.slice(0, startIdx) + "const EMBEDDED_DATA = " + payload + ";" + htmlDoc.slice(endIdx + 2);
+        }
+      }
+
+      htmlDoc = htmlDoc.replace('class="owner-panel active"', 'class="owner-panel"');
+      htmlDoc = htmlDoc.replace('class="owner-unlocked"', '');
+
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showOwnerStatus("Downloaded index.html with your latest branding, contact info, video & products. Upload it to GitHub to publish.");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    enforceOwnerLockState();
+    renderBranding();
+    renderStoreVideo();
+    renderProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>
